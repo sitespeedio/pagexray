@@ -1,6 +1,6 @@
 # CHANGELOG - PageXray
 
-## Unreleased
+## 5.1.0 - 2026-12-04
 ### Changed
 * PageXray has no dependencies any more: the command line uses `util.parseArgs` from Node.js instead of `minimist`. An unknown option now gives an error instead of being ignored. [#140](https://github.com/sitespeedio/pagexray/pull/140)
 * The browser version (`npm run dist`, used by compare.sitespeed.io) is now built with esbuild instead of browserify, Babel and Terser. That removes about 330 development packages, and *pagexray.min.js* is 11 kB instead of 17 kB. It still works as a global `PageXray` and as a CommonJS module. [#140](https://github.com/sitespeedio/pagexray/pull/140)

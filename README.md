@@ -13,7 +13,7 @@ We love the HAR file but it's hard to actually see what the page includes only l
  * The number of requests per response code
  * The base domain and the httpVersion used for the base asset (the main HTML document)
  * The size and requests for first and third party, and the cookies they set
- * All assets (responses) with the following data: type, url, method, status (response code), transferSize, contentSize, headerSize, expires (the cache time in seconds, from max-age or Expires), timeSinceLastModified (from the Last-Modified header, in seconds), httpVersion, timings and totalTime, cookie names, all request and response headers and content (the response body, when the HAR has it).
+ * All assets (responses) with the following data: type, url, method, status (response code), transferSize, contentSize, headerSize, expires (the cache time in seconds, from max-age or Expires), timeSinceLastModified (from the Last-Modified header, in seconds), httpVersion, timings and totalTime, cookie names, all request and response headers and content (the response body, when the HAR has it). From Chrome HARs also `renderBlocking` and `resourceType` (how the page asked for the response, for example `script`, `fetch` or `xhr`).
  * If you use a HAR from WebPageTest we also get SpeedIndex and other VisualMetrics. 
  * If your HAR is from sitespeed.io you will also get some extra metrics like SpeedIndex.
 

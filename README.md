@@ -410,7 +410,7 @@ Some of the fields:
 
  * `firstPartyRegEx` — the regex that was used to split first vs. third party. It is the one you passed with `--firstParty` / `config.firstParty`, or else one made from the domain of each page (`(^|[.-])sitespeed([.-]|$)` for www.sitespeed.io, which matches sitespeed as a full part of the host name, like `cdn.sitespeed.io` or `sitespeed-static.com`).
  * `firstParty` / `thirdParty` — the totals only exist when that party has requests.
- * `cookieNamesThirdParties` — `{name, domain}` for each cookie that is set for another domain than the first party.
+ * `cookieNamesThirdParties` — `{name, domain}` for each cookie that is set for another domain than the first party, one time also when many responses set it. A cookie without a `Domain` attribute belongs to the host that set it.
  * `missingCompression` — the number of text responses over 2 KB that are not compressed with gzip, Brotli, deflate or zstd.
  * `fullyLoaded` — milliseconds from page start to the last response finishing.
  * `afterOnLoad` / `afterOnContentLoad` — request count, transfer size and content types for requests that start after `load` / `DOMContentLoaded`. They need the `onLoad` / `onContentLoad` page timings in the HAR, and are 0 without them.

@@ -22,7 +22,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git@github.com:sitespeedio/pagexray.git"
+    "url": "git+ssh://git@github.com/sitespeedio/pagexray.git"
   },
   "bugs": {
     "url": "https://github.com/sitespeedio/pagexray/issues"
@@ -53,5 +53,7 @@
     "prettier": "3.8.3"
   },
   "main": "./lib/index.js",
-  "bin": "./bin/index.js"
+  "bin": {
+    "pagexray": "bin/index.js"
+  }
 }

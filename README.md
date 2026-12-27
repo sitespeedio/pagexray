@@ -91,7 +91,7 @@ This is the output for https://www.sitespeed.io/ tested with Chrome 158 in Brows
     },
     "finalUrl": "https://www.sitespeed.io/",
     "baseDomain": "www.sitespeed.io",
-    "firstPartyRegEx": ".*sitespeed.*",
+    "firstPartyRegEx": "(^|[.-])sitespeed([.-]|$)",
     "documentRedirects": 0,
     "redirectChain": [],
     "transferSize": 61254,
@@ -408,7 +408,7 @@ This is the output for https://www.sitespeed.io/ tested with Chrome 158 in Brows
 
 Some of the fields:
 
- * `firstPartyRegEx` — the regex that was used to split first vs. third party. It is the one you passed with `--firstParty` / `config.firstParty`, or else one made from the domain of each page (`.*sitespeed.*` for www.sitespeed.io).
+ * `firstPartyRegEx` — the regex that was used to split first vs. third party. It is the one you passed with `--firstParty` / `config.firstParty`, or else one made from the domain of each page (`(^|[.-])sitespeed([.-]|$)` for www.sitespeed.io, which matches sitespeed as a full part of the host name, like `cdn.sitespeed.io` or `sitespeed-static.com`).
  * `firstParty` / `thirdParty` — the totals only exist when that party has requests.
  * `cookieNamesThirdParties` — `{name, domain}` for each cookie that is set for another domain than the first party.
  * `missingCompression` — the number of text responses over 2 KB that are not compressed with gzip, Brotli, deflate or zstd.

@@ -62,12 +62,40 @@ for (const browser of ['chrome', 'firefox']) {
     // first party regex was made from the first page only, so every
     // request on the second page was counted as third party.
     const pages = testHar.pagesFromTestHar(`browsertime/${browser}-two-sites.har`);
-    t.is(pages[0].firstPartyRegEx, '.*example.*');
-    t.is(pages[1].firstPartyRegEx, '.*sitespeed.*');
+    t.is(pages[0].firstPartyRegEx, '(^|[.-])example([.-]|$)');
+    t.is(pages[1].firstPartyRegEx, '(^|[.-])sitespeed([.-]|$)');
     t.is(pages[1].firstParty.requests, pages[1].requests);
     t.is(pages[1].thirdParty.requests, undefined);
   });
 }
+
+test('First party: a short domain does not match other hosts that contain it', t => {
+  // The default regex for di.se was '.*di.*', which also matched
+  // media.example.com and doubleclick.net.
+  const har = {
+    log: {
+      creator: {name: 'Browsertime'},
+      pages: [
+        {
+          id: 'page_0',
+          startedDateTime: '2024-01-01T00:00:00.000Z',
+          pageTimings: {onLoad: 1000, onContentLoad: 800}
+        }
+      ],
+      entries: [
+        entry('https://www.di.se/', 'text/html'),
+        entry('https://cdn.di.se/app.js', 'application/javascript'),
+        entry('https://di-static.se/app.css', 'text/css'),
+        entry('https://media.example.com/a.jpg', 'image/jpeg'),
+        entry('https://audience.doubleclick.net/p.gif', 'image/gif'),
+        entry('https://studio.adform.net/s.js', 'application/javascript')
+      ]
+    }
+  };
+  const page = pagexray.convert(har)[0];
+  t.is(page.firstParty.requests, 3);
+  t.is(page.thirdParty.requests, 3);
+});
 
 test('First party: an IP address is only first party for that address', t => {
   // The default regex for 127.0.0.1 was '.*0.*', which matched every

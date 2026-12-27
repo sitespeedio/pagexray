@@ -1,5 +1,14 @@
 # CHANGELOG - PageXray
 
+## 5.2.0 - 2026-12-27
+### Added
+* Each asset from a Chrome HAR now has `resourceType`, from `_resourceType` in the HAR: how the page asked for the response, for example `script`, `fetch` or `xhr`. Chrome sets it also when the HAR has only the first request headers, so you can find the responses that a script fetched. [#146](https://github.com/sitespeedio/pagexray/pull/146)
+
+### Fixed
+* The default first party now matches the main domain only as a whole part of the host name: `(^|[.-])sitespeed([.-]|$)` instead of `.*sitespeed.*`. A short domain matched unrelated hosts, for example `.*di.*` for di.se matched media.example.com and doubleclick.net, so the first and third party sizes, requests and cookies were wrong. If you do not set `--firstParty`, the first and third party numbers can change after the update. [#147](https://github.com/sitespeedio/pagexray/pull/147)
+* Each third party cookie is now counted once per page in `cookieNamesThirdParties` and `thirdParty.cookies`. A third party that set the same cookie in many responses was counted once for each response. A cookie without a `Domain` attribute now belongs to the host that set it, so a host-only cookie from a third party is a third party cookie and not a first party cookie. [#148](https://github.com/sitespeedio/pagexray/pull/148)
+* Responses with a `+json` type, like `application/manifest+json` and `application/ld+json`, are now `json` instead of `other`. MIME types are matched in any case, so `Text/HTML` is `html`. [#149](https://github.com/sitespeedio/pagexray/pull/149)
+
 ## 5.1.0 - 2026-12-04
 ### Changed
 * PageXray has no dependencies any more: the command line uses `util.parseArgs` from Node.js instead of `minimist`. An unknown option now gives an error instead of being ignored. [#140](https://github.com/sitespeedio/pagexray/pull/140)

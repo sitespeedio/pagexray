@@ -5,7 +5,13 @@ const util = require('../lib/util');
 const har = require('./helpers/har');
 
 const typeToMimeMapping = {
-  html: ['text/html', 'text/html; charset=utf-8'],
+  html: ['text/html', 'text/html; charset=utf-8', 'Text/HTML; charset=UTF-8'],
+  json: [
+    'application/json',
+    'application/manifest+json',
+    'application/ld+json; charset=utf-8',
+    'Application/JSON'
+  ],
   plain: ['text/plain'],
   javascript: ['text/javascript', 'application/x-javascript; charset=utf-8'],
   css: ['text/css'],

@@ -203,3 +203,21 @@ test('getThirdPartyCookieNames: check every cookie when Set-Cookie values are ne
     {name: 'b', domain: '.tracker.io'}
   ]);
 });
+
+test('getThirdPartyCookieNames: a cookie without Domain= belongs to the host that set it', t => {
+  // A third party host that sets a host-only cookie sets a third party
+  // cookie. It was not counted because the cookie has no Domain=.
+  const harHeaders = [{name: 'Set-Cookie', value: 'uid=1; Path=/'}];
+  t.deepEqual(
+    headers.getThirdPartyCookieNames(
+      harHeaders,
+      '.*sitespeed.*',
+      'pixel.tracker.io'
+    ),
+    [{name: 'uid', domain: 'pixel.tracker.io'}]
+  );
+  t.deepEqual(
+    headers.getThirdPartyCookieNames(harHeaders, '.*sitespeed.*', 'www.sitespeed.io'),
+    []
+  );
+});

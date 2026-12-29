@@ -1,5 +1,9 @@
 # CHANGELOG - PageXray
 
+## 5.2.1 - 2026-12-29
+### Fixed
+* The default first party matches the main domain only in the domain of the host, not in a subdomain of another site. On svt.se, `(^|[.-])svt([.-]|$)` also matched the tracker host se-svt-endpoint.2cnt.net, so its requests and cookies were first party. Hosts like www.svt.se, cdn.svt.se, svt-static.se and svt.co.uk still match. If you do not set `--firstParty`, the first and third party numbers can change after the update. [#150](https://github.com/sitespeedio/pagexray/pull/150)
+
 ## 5.2.0 - 2026-12-27
 ### Added
 * Each asset from a Chrome HAR now has `resourceType`, from `_resourceType` in the HAR: how the page asked for the response, for example `script`, `fetch` or `xhr`. Chrome sets it also when the HAR has only the first request headers, so you can find the responses that a script fetched. [#146](https://github.com/sitespeedio/pagexray/pull/146)

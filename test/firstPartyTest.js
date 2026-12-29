@@ -62,8 +62,8 @@ for (const browser of ['chrome', 'firefox']) {
     // first party regex was made from the first page only, so every
     // request on the second page was counted as third party.
     const pages = testHar.pagesFromTestHar(`browsertime/${browser}-two-sites.har`);
-    t.is(pages[0].firstPartyRegEx, '(^|[.-])example([.-]|$)');
-    t.is(pages[1].firstPartyRegEx, '(^|[.-])sitespeed([.-]|$)');
+    t.is(pages[0].firstPartyRegEx, '(^|[.-])example(-[^.]*)?(\\.(co|com|org|net|ac|gov))?\\.[^.]+$');
+    t.is(pages[1].firstPartyRegEx, '(^|[.-])sitespeed(-[^.]*)?(\\.(co|com|org|net|ac|gov))?\\.[^.]+$');
     t.is(pages[1].firstParty.requests, pages[1].requests);
     t.is(pages[1].thirdParty.requests, undefined);
   });
@@ -88,13 +88,15 @@ test('First party: a short domain does not match other hosts that contain it', t
         entry('https://di-static.se/app.css', 'text/css'),
         entry('https://media.example.com/a.jpg', 'image/jpeg'),
         entry('https://audience.doubleclick.net/p.gif', 'image/gif'),
-        entry('https://studio.adform.net/s.js', 'application/javascript')
+        entry('https://studio.adform.net/s.js', 'application/javascript'),
+        // A host of another site with the name in a subdomain
+        entry('https://se-di-endpoint.2cnt.net/p.gif', 'image/gif')
       ]
     }
   };
   const page = pagexray.convert(har)[0];
   t.is(page.firstParty.requests, 3);
-  t.is(page.thirdParty.requests, 3);
+  t.is(page.thirdParty.requests, 4);
 });
 
 test('First party: an IP address is only first party for that address', t => {
